@@ -41,10 +41,10 @@
                     <!--Register-->
                     <form action="" class="formulario__register">
                         <h2>Regístrarse</h2>
-                        <input type="text" placeholder="Nombre completo">
-                        <input type="text" placeholder="Correo Electronico">
-                        <input type="text" placeholder="Usuario">
-                        <input type="password" placeholder="Contraseña">
+                        <input type="text" placeholder="Nombre completo" name="Nombre_completo">
+                        <input type="text" placeholder="Correo Electronico"name="correo">
+                        <input type="text" placeholder="Usuario"name="Usuario">
+                        <input type="password" placeholder="Contraseña"name="clave">
                         <button>Regístrarse</button>
                     </form>
                 </div>
