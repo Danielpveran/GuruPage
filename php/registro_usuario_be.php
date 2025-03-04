@@ -10,11 +10,44 @@ include 'conexion_be.php';
     $clave = $_POST['clave'];
     
 //Se crea una query para insertar los valores,Es importante que al igresar los datos esten el el mismo orden tanto en el insert into como en el values
-    $query = "INSERT INTO usuario(NombreCompleto, Correo, Usuario, Clave) 
+    $query1 = "INSERT INTO usuario(NombreCompleto, Correo, Usuario, Clave) 
               VALUES('$Nombre_completo', '$correo', '$Usuario', '$clave')";
 
+//Verificacion de repetidos
+
+    $verificar_correo = mysqli_query($conexion, "SELECT * FROM usuario WHERE correo='$correo' ");
+    $verificar_usuario = mysqli_query($conexion, "SELECT * FROM usuario WHERE Usuario='$Usuario' ");
+
+
+//Si encuentra un correo igual al que se esta ingresando se imprime un mensaje y se cierra el codigo
+    if(mysqli_num_rows($verificar_correo) > 0 ){
+
+        echo '
+            <script>
+                alert("Este correo ya esta registrado");
+                window.location = "../index.php"
+            </script>
+        ';
+        exit();
+        mysqli_close($conexion);
+    }
+
+    if(mysqli_num_rows($verificar_usuario) > 0 ){
+
+        echo '
+            <script>
+                alert("Este usuario ya esta registrado");
+                window.location = "../index.php"
+            </script>
+        ';
+        exit();
+        mysqli_close($conexion);
+    }
+
+
+
 //Sellama a la conexion y despues se llama a la query
-    $ejecutar = mysqli_query($conexion, $query);
+    $ejecutar = mysqli_query($conexion, $query1);
 
 
     if($ejecutar){
@@ -34,4 +67,5 @@ include 'conexion_be.php';
     ';
     }
 
+    mysqli_close($conexion);
 ?>
