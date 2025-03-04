@@ -35,17 +35,17 @@
                         <h2>Iniciar Sesión</h2>
                         <input type="text" placeholder="Correo Electronico">
                         <input type="password" placeholder="Contraseña">
-                        <button>Entrar</button>
+                        <button type="submit">Registrarse</button>
                     </form>
 
-                    <!--Register-->
-                    <form action="" class="formulario__register">
+                    <!--Register,En el action se debe llamar al archivo php-->
+                    <form action="php/registro_usuario_be.php" method="POST" class="formulario__register">
                         <h2>Regístrarse</h2>
                         <input type="text" placeholder="Nombre completo" name="Nombre_completo">
-                        <input type="text" placeholder="Correo Electronico"name="correo">
-                        <input type="text" placeholder="Usuario"name="Usuario">
-                        <input type="password" placeholder="Contraseña"name="clave">
-                        <button>Regístrarse</button>
+                        <input type="text" placeholder="Correo Electronico" name="correo">
+                        <input type="text" placeholder="Usuario" name="Usuario">
+                        <input type="password" placeholder="Contraseña" name="clave">
+                        <button type="submit">Registrarse</button>
                     </form>
                 </div>
             </div>
