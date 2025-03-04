@@ -1,3 +1,12 @@
+<?php 
+//Se 
+    session_start();
+    if(isset($_SESSION['usuario'])){
+        header("location: Face.php");
+
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,13 +37,13 @@
                     </div>
                 </div>
 
-                <!--Formulario de Login y registro-->
+                <!--Formulario de Login-->
                 <div class="contenedor__login-register">
                     <!--Login-->
-                    <form action="" class="formulario__login">
+                    <form action="php/Login_usuario_be.php" method="POST" class="formulario__login">
                         <h2>Iniciar Sesión</h2>
-                        <input type="text" placeholder="Correo Electronico">
-                        <input type="password" placeholder="Contraseña">
+                        <input type="text" placeholder="Correo Electronico" name="correo">
+                        <input type="password" placeholder="Contraseña" name="clave">
                         <button type="submit">Registrarse</button>
                     </form>
 

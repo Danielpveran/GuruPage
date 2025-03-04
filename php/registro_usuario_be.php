@@ -8,7 +8,8 @@ include 'conexion_be.php';
     $correo = $_POST['correo'];
     $Usuario = $_POST['Usuario'];
     $clave = $_POST['clave'];
-    
+//Se incripta la clave
+    $clave = hash('sha512', $clave);
 //Se crea una query para insertar los valores,Es importante que al igresar los datos esten el el mismo orden tanto en el insert into como en el values
     $query1 = "INSERT INTO usuario(NombreCompleto, Correo, Usuario, Clave) 
               VALUES('$Nombre_completo', '$correo', '$Usuario', '$clave')";
