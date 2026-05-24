@@ -1,10 +1,14 @@
 <?php 
-//Se 
-    session_start();
-    if(isset($_SESSION['usuario'])){
-        header("location: Face.php");
+// Incluir archivo de seguridad
+include 'php/seguridad.php';
 
-    }
+if(isset($_SESSION['usuario'])){
+    header("location: Face.php");
+    exit();
+}
+
+// Generar token CSRF
+$token = generarTokenCSRF();
 ?>
 
 <!DOCTYPE html>
@@ -42,6 +46,7 @@
                     <!--Login-->
                     <form action="php/Login_usuario_be.php" method="POST" class="formulario__login">
                         <h2>Iniciar Sesión</h2>
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($token); ?>">
                         <input type="email" placeholder="Correo Electronico" name="correo" required>
                         <input type="password" placeholder="Contraseña" name="clave" required>
                         <button type="submit">Registrarse</button>
@@ -50,6 +55,7 @@
                     <!--Register,En el action se debe llamar al archivo php-->
                     <form action="php/registro_usuario_be.php" method="POST" class="formulario__register">
                         <h2>Regístrarse</h2>
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($token); ?>">
                         <input type="text" placeholder="Nombre completo" name="Nombre_completo" required>
                         <input type="email" placeholder="Correo Electronico" name="correo" required>
                         <input type="text" placeholder="Usuario" name="Usuario" required>

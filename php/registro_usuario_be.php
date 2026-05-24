@@ -1,83 +1,106 @@
 <?php
 
-//Se llama al archivo de conexion a la base de datos
+// Incluir archivo de seguridad
+include 'seguridad.php';
 include 'conexion_be.php';
 
-//Se guardan las variables creadas en el html input en variables de php
-    $Nombre_completo = mysqli_real_escape_string($conexion, trim($_POST['Nombre_completo']));
-    $correo = mysqli_real_escape_string($conexion, trim($_POST['correo']));
-    $Usuario = mysqli_real_escape_string($conexion, trim($_POST['Usuario']));
-    $clave = trim($_POST['clave']);
+// Verificar token CSRF
+if (!isset($_POST['csrf_token']) || !verificarTokenCSRF($_POST['csrf_token'])) {
+    echo '<script>
+        alert("Error de seguridad: token CSRF no válido");
+        window.location = "../index.php";
+    </script>';
+    exit();
+}
 
-    if (empty($Nombre_completo) || empty($correo) || empty($Usuario) || empty($clave)) {
-        echo '
-            <script>
-                alert("Todos los campos son obligatorios");
-                window.location = "../index.php"
-            </script>
-        ';
-        mysqli_close($conexion);
-        exit();
-    }
+// Sanitizar y validar inputs
+$Nombre_completo = sanitizar($_POST['Nombre_completo'] ?? '');
+$correo = sanitizar($_POST['correo'] ?? '');
+$Usuario = sanitizar($_POST['Usuario'] ?? '');
+$clave = $_POST['clave'] ?? '';
 
-    if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-        echo '
-            <script>
-                alert("Ingrese un correo electrónico válido");
-                window.location = "../index.php"
-            </script>
-        ';
-        mysqli_close($conexion);
-        exit();
-    }
+// Validar que todos los campos estén llenos
+if (empty($Nombre_completo) || empty($correo) || empty($Usuario) || empty($clave)) {
+    echo '<script>
+        alert("Todos los campos son obligatorios");
+        window.location = "../index.php";
+    </script>';
+    exit();
+}
 
-//Se incripta la clave
-    $clave = hash('sha512', $clave);
+// Validar formato de correo
+if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+    echo '<script>
+        alert("Ingrese un correo electrónico válido");
+        window.location = "../index.php";
+    </script>';
+    exit();
+}
 
-//Verificacion de repetidos
-    $verificar_correo = mysqli_query($conexion, "SELECT * FROM usuario WHERE Correo='$correo'");
-    $verificar_usuario = mysqli_query($conexion, "SELECT * FROM usuario WHERE Usuario='$Usuario'");
+// Validar longitud de contraseña (mínimo 8 caracteres)
+if (strlen($clave) < 8) {
+    echo '<script>
+        alert("La contraseña debe tener mínimo 8 caracteres");
+        window.location = "../index.php";
+    </script>';
+    exit();
+}
 
-//Si encuentra un correo igual al que se esta ingresando se imprime un mensaje y se cierra el codigo
-    if(mysqli_num_rows($verificar_correo) > 0 ){
-        echo '
-            <script>
-                alert("Este correo ya está registrado");
-                window.location = "../index.php"
-            </script>
-        ';
-        mysqli_close($conexion);
-        exit();
-    }
+// Encriptar contraseña con algoritmo más seguro
+$clave_hash = password_hash($clave, PASSWORD_BCRYPT);
 
-    if(mysqli_num_rows($verificar_usuario) > 0 ){
-        echo '
-            <script>
-                alert("Este usuario ya está registrado");
-                window.location = "../index.php"
-            </script>
-        ';
-        mysqli_close($conexion);
-        exit();
-    }
+// Usar prepared statements para prevenir inyección SQL
+// Verificar correo duplicado
+$stmt = $conexion->prepare("SELECT id FROM usuario WHERE Correo = ?");
+$stmt->bind_param("s", $correo);
+$stmt->execute();
+$resultado = $stmt->get_result();
 
-//Se crea una query para insertar los valores,Es importante que al igresar los datos esten el el mismo orden tanto en el insert into como en el values
-    $query1 = "INSERT INTO usuario(NombreCompleto, Correo, Usuario, Clave) 
-              VALUES('$Nombre_completo', '$correo', '$Usuario', '$clave')";
+if ($resultado->num_rows > 0) {
+    echo '<script>
+        alert("Este correo ya está registrado");
+        window.location = "../index.php";
+    </script>';
+    $stmt->close();
+    exit();
+}
+$stmt->close();
 
-//Se llama a la conexion y despues se llama a la query
-    $ejecutar = mysqli_query($conexion, $query1);
+// Verificar usuario duplicado
+$stmt = $conexion->prepare("SELECT id FROM usuario WHERE Usuario = ?");
+$stmt->bind_param("s", $Usuario);
+$stmt->execute();
+$resultado = $stmt->get_result();
 
-    if($ejecutar){
-        echo '
-            <script>
-                alert("Registrado exitosamente");
-                window.location = "../index.php"
-            </script>
-        ';
-    }
-    else{
-        echo '
+if ($resultado->num_rows > 0) {
+    echo '<script>
+        alert("Este usuario ya está registrado");
+        window.location = "../index.php";
+    </script>';
+    $stmt->close();
+    exit();
+}
+$stmt->close();
+
+// Insertar nuevo usuario con prepared statement
+$stmt = $conexion->prepare("INSERT INTO usuario(NombreCompleto, Correo, Usuario, Clave) VALUES (?, ?, ?, ?)");
+$stmt->bind_param("ssss", $Nombre_completo, $correo, $Usuario, $clave_hash);
+
+if ($stmt->execute()) {
+    echo '<script>
+        alert("Registrado exitosamente");
+        window.location = "../index.php";
+    </script>';
+} else {
+    echo '<script>
+        alert("Error al registrar: ' . addslashes($stmt->error) . '");
+        window.location = "../index.php";
+    </script>';
+}
+
+$stmt->close();
+mysqli_close($conexion);
+?>
         <script>
             alert("Intente de nuevo");
             window.location = "../index.php"

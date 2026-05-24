@@ -1,16 +1,18 @@
 <?php 
-//Se evita que si no hay una sesion ya iniciada se pueda acceder a la pagina
-    session_start();
-    if(!isset($_SESSION['usuario'])){
-        echo'
-            <script>
-                alert("Inicie Sesion")
-                window.location = "index.php"
-            </script>
-        ';
-            session_destroy();
-            die();
-    }
+// Incluir archivo de seguridad (incluye session_start())
+include 'php/seguridad.php';
+
+// Verificar que el usuario esté autenticado
+if(!isset($_SESSION['usuario'])){
+    echo'
+        <script>
+            alert("Inicie Sesion");
+            window.location = "index.php";
+        </script>
+    ';
+    session_destroy();
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
