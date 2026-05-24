@@ -468,6 +468,30 @@ button:hover, .btn-1:hover, .btn-2:hover, .agregar-carrito:hover, #vaciar-carrit
     animation: bounce 0.3s;
 }
 
-#vaciar-carrito.animated {
-    animation: flash 0.5s;
+#mensaje-puntos {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #fffffc;
+}
+
+#mensaje-puntos.puntos-activos {
+    color: #27ae60;
+    font-weight: 700;
+}
+
+#mensaje-puntos.puntos-alerta {
+    color: #ff6961;
+    font-weight: 700;
+}
+
+.carrito-acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+#vaciar-carrito,
+#comprar-carrito {
+    display: inline-block;
 }

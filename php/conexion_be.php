@@ -1,6 +1,6 @@
 <?php
 
-    $conexion = mysqli_connect("localhost","root","","dalliat");
+    $conexion = mysqli_connect("localhost","root","","Guru");
 
     //Comprobacion de Conexion
     //   if($conexion){

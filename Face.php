@@ -18,14 +18,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dalliat</title>
+    <title>Guru</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="https://unpkg.com/@formkit/auto-animate"></script>
 </head>
 <body>
     <header class="header">
         <div class="menu container">
-            <a href="" class="logo">Dalliat</a>
+            <a href="" class="logo">Guru <img src="img/logosinfondo.png" alt="Guru" style="height:24px; vertical-align:middle; margin-left:8px;"></a>
             <input type="checkbox" id="menu" />
             <label for="menu">
                     <img src="img/menu.png" class="menu-icono" alt="menu">
@@ -55,7 +55,11 @@
                                 </thead>
                                 <tbody></tbody>
                             </table>
-                            <a href="#" id="vaciar-carrito" class="btn-2">Vaciar carrito</a>
+                            <div class="carrito-acciones">
+                                <a href="#" id="vaciar-carrito" class="btn-2">Vaciar carrito</a>
+                                <a href="#" id="comprar-carrito" class="btn-1">Comprar</a>
+                            </div>
+                            <p id="mensaje-puntos" class="mensaje-puntos">Por cada compra recibirás 10 puntos Guru.</p>
                         </div>
                     </li>
                 </ul>

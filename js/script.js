@@ -2,11 +2,14 @@ const carrito = document.getElementById('carrito');
 const elementos1 = document.getElementById('lista-1');
 const lista = document.querySelector('#lista-carrito tbody');
 const vaciarCarritoBtn = document.getElementById('vaciar-carrito');
+const comprarCarritoBtn = document.getElementById('comprar-carrito');
+const mensajePuntos = document.getElementById('mensaje-puntos');
 
 function cargarEventListeners() {
     elementos1.addEventListener('click', comprarElemento);
     carrito.addEventListener('click', eliminarElemento);
     vaciarCarritoBtn.addEventListener('click', vaciarCarrito);
+    comprarCarritoBtn.addEventListener('click', comprarCarrito);
 }
 
 // Añadir animaciones a los botones
@@ -77,4 +80,19 @@ function vaciarCarrito() {
         lista.removeChild(lista.firstChild);
     }
     return false;
+}
+
+function comprarCarrito(e) {
+    e.preventDefault();
+    if (!lista.firstChild) {
+        mensajePuntos.textContent = 'El carrito está vacío. Agrega productos para comprar.';
+        mensajePuntos.classList.add('puntos-alerta');
+        setTimeout(() => mensajePuntos.classList.remove('puntos-alerta'), 3000);
+        return;
+    }
+
+    mensajePuntos.textContent = 'Compra realizada. Ganaste 10 puntos Guru.';
+    mensajePuntos.classList.add('puntos-activos');
+    setTimeout(() => mensajePuntos.classList.remove('puntos-activos'), 3000);
+    vaciarCarrito();
 }
