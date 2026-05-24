@@ -22,7 +22,11 @@ if(!isset($_SESSION['usuario'])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guru</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://unpkg.com/@formkit/auto-animate"></script>
+    <!-- Auto-animate con SRI -->
+    <script src="https://unpkg.com/@formkit/auto-animate" 
+            integrity="sha384-a6+UqZYFT9X+X4qPV+LkFJDZJN0DRF7e1K3FrJ0hYVl8rqFhNTf9vJcKQj7wDNYqJz" 
+            crossorigin="anonymous"
+            defer></script>
 </head>
 <body>
     <header class="header">

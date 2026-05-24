@@ -1,0 +1,40 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Archivos de configuración sensibles
+.env
+.env.local
+.env.*.local
+php/conexion_be.php
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Dependencias (si usas Composer)
+vendor/
+composer.lock
+
+# Archivos de caché
+*.cache
+.cache/
+
+# Archivos temporales
+tmp/
+temp/
+
+# Directorios sensibles
+private/
+secrets/
+
+# PHP opcache
+opcache_*.bin

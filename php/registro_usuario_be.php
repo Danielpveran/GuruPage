@@ -2,6 +2,7 @@
 
 // Incluir archivo de seguridad
 include 'seguridad.php';
+include 'error_handler.php';
 include 'conexion_be.php';
 
 // Verificar token CSRF
@@ -92,8 +93,10 @@ if ($stmt->execute()) {
         window.location = "../index.php";
     </script>';
 } else {
+    // No exponer detalles de la BD en producción
+    error_log("Error al registrar usuario: " . $stmt->error);
     echo '<script>
-        alert("Error al registrar: ' . addslashes($stmt->error) . '");
+        alert("Error al procesar el registro. Intente más tarde.");
         window.location = "../index.php";
     </script>';
 }

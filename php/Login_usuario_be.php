@@ -2,6 +2,7 @@
 
 // Incluir archivo de seguridad (incluye session_start())
 include 'seguridad.php';
+include 'error_handler.php';
 include 'conexion_be.php';
 
 // Verificar token CSRF
